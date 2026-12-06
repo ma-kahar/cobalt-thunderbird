@@ -1,0 +1,96 @@
+{
+  "manifest_version": 2,
+  "name": "Cobalt Lite",
+  "version": "1.0.0",
+  "description": "A calm blue theme with matching light and dark looks. Colours only; the full Cobalt skin is on GitHub.",
+  "author": "Cobalt contributors",
+  "homepage_url": "https://github.com/ma-kahar/cobalt-thunderbird",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cobalt-lite@cobalt-thunderbird",
+      "strict_min_version": "115.0"
+    }
+  },
+  "icons": {
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "theme": {
+    "colors": {
+      "frame": "#dce9f7",
+      "frame_inactive": "#e9f1f9",
+      "tab_background_text": "#0b3f6b",
+      "tab_selected": "#ffffff",
+      "tab_text": "#0f6cbd",
+      "tab_line": "#0f6cbd",
+      "toolbar": "#f5f5f5",
+      "toolbar_text": "#242424",
+      "toolbar_field": "#ffffff",
+      "toolbar_field_text": "#242424",
+      "toolbar_field_border": "#e0e0e0",
+      "toolbar_field_focus": "#ffffff",
+      "toolbar_field_text_focus": "#242424",
+      "toolbar_field_border_focus": "#0f6cbd",
+      "toolbar_field_highlight": "#cfe4fa",
+      "toolbar_field_highlight_text": "#242424",
+      "popup": "#ffffff",
+      "popup_text": "#242424",
+      "popup_border": "#e0e0e0",
+      "popup_highlight": "#ebf3fc",
+      "popup_highlight_text": "#242424",
+      "sidebar": "#ffffff",
+      "sidebar_text": "#242424",
+      "sidebar_border": "#ededed",
+      "sidebar_highlight": "#ebf3fc",
+      "sidebar_highlight_text": "#242424",
+      "button_background_hover": "rgba(0,0,0,0.06)",
+      "button_background_active": "rgba(0,0,0,0.10)",
+      "icons": "#424242",
+      "icons_attention": "#0f6cbd",
+      "tab_loading": "#0f6cbd"
+    },
+    "properties": {
+      "color_scheme": "light",
+      "content_color_scheme": "light"
+    }
+  },
+  "dark_theme": {
+    "colors": {
+      "frame": "#0b3f6b",
+      "frame_inactive": "#1b4c78",
+      "tab_background_text": "#ffffff",
+      "tab_selected": "#292929",
+      "tab_text": "#6cb8f6",
+      "tab_line": "#2b88d8",
+      "toolbar": "#1f1f1f",
+      "toolbar_text": "#f0f0f0",
+      "toolbar_field": "#333333",
+      "toolbar_field_text": "#f0f0f0",
+      "toolbar_field_border": "#404040",
+      "toolbar_field_focus": "#292929",
+      "toolbar_field_text_focus": "#f0f0f0",
+      "toolbar_field_border_focus": "#2b88d8",
+      "toolbar_field_highlight": "#29496b",
+      "toolbar_field_highlight_text": "#f0f0f0",
+      "popup": "#292929",
+      "popup_text": "#f0f0f0",
+      "popup_border": "#404040",
+      "popup_highlight": "#1f3347",
+      "popup_highlight_text": "#f0f0f0",
+      "sidebar": "#292929",
+      "sidebar_text": "#f0f0f0",
+      "sidebar_border": "#333333",
+      "sidebar_highlight": "#1f3347",
+      "sidebar_highlight_text": "#f0f0f0",
+      "button_background_hover": "rgba(255,255,255,0.08)",
+      "button_background_active": "rgba(255,255,255,0.14)",
+      "icons": "#d6d6d6",
+      "icons_attention": "#6cb8f6",
+      "tab_loading": "#2b88d8"
+    },
+    "properties": {
+      "color_scheme": "dark",
+      "content_color_scheme": "dark"
+    }
+  }
+}
