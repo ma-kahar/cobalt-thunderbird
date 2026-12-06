@@ -351,6 +351,13 @@ menupopup, panel, .menupopup-arrowscrollbox {
 }
 menupopup { border-radius: var(--cb-radius-lg) !important; padding: 4px !important; }
 menuitem, menu { border-radius: var(--cb-radius) !important; margin-inline: 2px !important; padding-block: 6px !important; }
+/* Popups opened from the blue header (Spaces menu) sit inside #unifiedToolbar, so the white-text rule
+   for header buttons would reach their items. Out-rank it for popup contents. */
+#unifiedToolbar toolbarbutton menupopup,
+#unifiedToolbar toolbarbutton menupopup * { color: var(--cb-text) !important; }
+#unifiedToolbar toolbarbutton menupopup .menu-accel { color: var(--cb-text-dim) !important; }
+#unifiedToolbar toolbarbutton menupopup menuitem:hover,
+#unifiedToolbar toolbarbutton menupopup menuitem[_moz-menuactive="true"] { background: var(--cb-hover-blue) !important; }
 menu:hover, menuitem:hover, menuitem[_moz-menuactive="true"], menu[_moz-menuactive="true"] {
   background: var(--cb-hover-blue) !important; color: var(--cb-text) !important;
 }
