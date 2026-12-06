@@ -1,7 +1,7 @@
 # Cobalt Lite: add-ons listing text
 
 Upload: `cobalt-lite-1.0.0.xpi` (theme, Thunderbird 115+)
-Screenshots: `lite-mail-light.png`, `lite-calendar-light.png`
+Screenshots: `lite-mail-light.png`, `lite-mail-dark.png`, `lite-calendar-light.png`
 
 ## Name
 Cobalt Lite
@@ -34,5 +34,5 @@ MIT
 WebExtension theme with `theme` and `dark_theme` colour keys only. No permissions, no scripts, no remote resources.
 
 ## Known limits (do not paste into the listing)
-- The dark variant has not been tested under Windows dark mode.
+- The dark variant was checked by forcing dark mode in a test profile (`ui.systemUsesDarkTheme`), not under Windows dark mode itself.
 - The light variant uses a pale frame on purpose. A saturated blue frame with white tab text made Thunderbird render the message list and panes dark, mixing light and dark.

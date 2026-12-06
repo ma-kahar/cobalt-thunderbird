@@ -16,7 +16,9 @@ running in the background.
 > **Just want the colours?** [Cobalt Lite](https://github.com/ma-kahar/cobalt-thunderbird/releases/tag/lite-v1.0.0)
 > is a colours-only theme (`.xpi`, no CSS install needed). The full skin below restyles layout, lists, compose, calendar and more.
 >
-> ![Cobalt Lite, mail](atn/lite-mail-light.png)
+> | Light | Dark |
+> |---|---|
+> | ![Cobalt Lite, light](atn/lite-mail-light.png) | ![Cobalt Lite, dark](atn/lite-mail-dark.png) |
 >
 > Built and tested on **Thunderbird 161, Windows 11**. Not affiliated with or endorsed by Mozilla or MZLA.
 > Thunderbird is a trademark of the Mozilla Foundation.
