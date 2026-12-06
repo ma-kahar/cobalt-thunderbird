@@ -1,0 +1,157 @@
+/* Cobalt: styling for content areas (about:* pages, plain-text messages) */
+
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-accent-color: #0f6cbd !important;
+    --in-content-primary-button-background: #0f6cbd !important;
+    --in-content-primary-button-background-hover: #115ea3 !important;
+    --color-accent-primary: #0f6cbd !important;
+    --color-accent-primary-hover: #115ea3 !important;
+    --color-accent-primary-active: #0f548c !important;
+    --button-background-color-primary: #0f6cbd !important;
+    --button-background-color-primary-hover: #115ea3 !important;
+    --button-background-color-primary-active: #0f548c !important;
+    --toggle-background-color-pressed: #0f6cbd !important;
+    --toggle-background-color-pressed-hover: #115ea3 !important;
+    --toggle-background-color-pressed-active: #0f548c !important;
+    --toggle-border-color-pressed: #0f6cbd !important;
+    --focus-outline-color: #0f6cbd !important;
+    accent-color: #0f6cbd !important;
+    --in-content-border-color: #e1dfdd !important;
+    --in-content-page-background: #faf9f8 !important;
+    font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif !important;
+  }
+}
+
+/* Plain-text mail: Calibri-like readable body, accent link colour */
+@-moz-document url-prefix("mailbox-message:"), url-prefix("imap-message:"), url-prefix("news-message:") {
+  body { font-family: "Segoe UI", Calibri, sans-serif; line-height: 1.5; }
+  a { color: #0f6cbd; }
+  blockquote[type="cite"] {
+    border-inline-start: 2px solid #c7e0f4 !important;
+    color: #616161;
+  }
+}
+
+/* Compose editor body: Segoe UI 11pt */
+@-moz-document url-prefix("about:blank") {
+  body { font-family: "Segoe UI", Calibri, sans-serif; font-size: 11pt; color: #242424; line-height: 1.45; }
+  a { color: #0f6cbd; }
+  blockquote[type="cite"] { border-inline-start: 2px solid #c7e0f4 !important; color: #616161; }
+}
+
+/* ===== CONTACTS (about:addressbook is a content page, so it lives here) ===== */
+@-moz-document url-prefix("about:addressbook") {
+  :root {
+    --cb-blue:#0f6cbd; --cb-blue-hover:#115ea3; --cb-canvas:#f5f5f5; --cb-panel:#fff;
+    --cb-sel:#ebf3fc; --cb-sel-strong:#cfe4fa; --cb-hover:#f5f5f5; --cb-hover-blue:#f0f6fc;
+    --cb-border:#e0e0e0; --cb-border-soft:#ededed; --cb-text:#242424; --cb-text-dim:#616161;
+    --primary:#0f6cbd !important; --color-primary-default:#0f6cbd !important; --color-primary-hover:#115ea3 !important;
+    --color-primary-pressed:#0f548c !important; --text-color-accent-primary:#0f6cbd !important;
+    --text-color-accent-primary-selected:#0f6cbd !important; --icon-color-primary:#0f6cbd !important;
+    --focus-outline-color:#0f6cbd !important; --toolbar-field-focus-border-color:#0f6cbd !important;
+    --link-color:#0f6cbd !important; accent-color:#0f6cbd;
+    --cb-radius:4px; --cb-radius-lg:8px; --cb-ease:cubic-bezier(.33,0,.67,1);
+    --cb-shadow-2:0 0 2px rgba(0,0,0,.12),0 1px 2px rgba(0,0,0,.14);
+  }
+  * { font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; scrollbar-width:thin; scrollbar-color:#bdbdbd transparent; }
+
+  body, #dialogStack { background: var(--cb-canvas) !important; color: var(--cb-text) !important; }
+  #booksPane, #cardsPane, #detailsPane {
+    background: var(--cb-panel) !important;
+    border: 1px solid var(--cb-border-soft) !important;
+    border-radius: var(--cb-radius-lg) !important; overflow: hidden;
+    box-shadow: var(--cb-shadow-2); margin: 6px 3px !important;
+  }
+  #booksPane { margin-inline-start: 6px !important; }
+  #detailsPane { margin-inline-end: 6px !important; }
+  #booksSplitter, #sharedSplitter { background: transparent !important; border: none !important; }
+
+  #booksPaneHeaderBar, #cardsPaneHeader { background: var(--cb-panel) !important; border: none !important; border-bottom: 1px solid var(--cb-border-soft) !important; padding: 6px 8px !important; }
+  #booksPaneCreateContact, #booksPaneCreateBook, #booksPaneCreateList, #booksPaneImport {
+    border-radius: var(--cb-radius) !important; transition: background-color .1s var(--cb-ease);
+  }
+  #booksPaneCreateContact { background: var(--cb-blue) !important; color: #fff !important; border: none !important; font-weight: 600; }
+  #booksPaneCreateContact:hover { background: var(--cb-blue-hover) !important; }
+  #booksPaneCreateContact * { color: #fff !important; }
+  #searchInput { border-radius: var(--cb-radius) !important; }
+
+  /* Address book list */
+  #books, #books ul { background: var(--cb-panel) !important; }
+  #books .bookRow-container, #books .listRow-container {
+    position: relative; border-radius: var(--cb-radius) !important; margin: 1px 6px !important;
+    min-height: 32px; transition: background-color .1s var(--cb-ease);
+  }
+  #books li:hover > .bookRow-container, #books li:hover > .listRow-container { background: var(--cb-hover) !important; }
+  #books li.selected > .bookRow-container, #books li.selected > .listRow-container,
+  #books .selected > .bookRow-container, #books .selected > .listRow-container {
+    background: var(--cb-sel) !important; color: var(--cb-text) !important; font-weight: 600;
+    box-shadow: inset 3px 0 0 var(--cb-blue);
+  }
+
+  /* Contact list rows: flat with avatar */
+  #cards, #abResultsTree { background: var(--cb-panel) !important; }
+  tr[is="ab-card-row"] td > .card-container {
+    background: transparent !important; border: none !important;
+    border-bottom: 1px solid var(--cb-border-soft) !important; border-radius: 0 !important; box-shadow: none !important;
+    margin: 0 !important; transition: background-color .12s var(--cb-ease), box-shadow .12s var(--cb-ease);
+  }
+  tr[is="ab-card-row"]:hover td > .card-container { background: var(--cb-hover) !important; }
+  tr[is="ab-card-row"].selected td > .card-container, .selected-card {
+    background: var(--cb-sel) !important; color: var(--cb-text) !important;
+    box-shadow: inset 3px 0 0 var(--cb-blue) !important;
+  }
+  tr[is="ab-card-row"] .name { font-weight: 600; font-size: 14px; color: var(--cb-text) !important; }
+  tr[is="ab-card-row"] .ab-card-second-line, tr[is="ab-card-row"] .address { font-size: 12px; color: var(--cb-text-dim) !important; }
+  tr[is="ab-card-row"] .recipient-avatar, .contact-photo, #viewContactPhoto {
+    border-radius: 50% !important; background-color: var(--cb-blue) !important; color: #fff !important;
+  }
+
+  /* Contact details */
+  #detailsPane, #viewContact, #editContactForm, .contact-details-scroll, #detailsFooter { background: var(--cb-panel) !important; }
+  .contact-header { border-bottom: 1px solid var(--cb-border-soft) !important; }
+  .contact-heading-name { font-size: 24px !important; font-weight: 600 !important; color: var(--cb-text) !important; }
+  #detailsFooter { border-top: 1px solid var(--cb-border-soft) !important; }
+  #detailsFooter button.primary, #detailsFooter button[default], #detailsFooter #saveEditButton {
+    background: var(--cb-blue) !important; color: #fff !important; border: none !important;
+  }
+
+}
+
+/* ===== DARK VARIANT ===== */
+@media (prefers-color-scheme: dark) {
+  @-moz-document url-prefix("about:") {
+    :root {
+      color-scheme: dark;
+      --in-content-accent-color: #2b88d8 !important;
+      --in-content-primary-button-background: #2b88d8 !important;
+      --in-content-primary-button-background-hover: #479ef5 !important;
+      --color-accent-primary: #2b88d8 !important;
+      --button-background-color-primary: #2b88d8 !important;
+      --toggle-background-color-pressed: #2b88d8 !important;
+      --toggle-border-color-pressed: #2b88d8 !important;
+      --in-content-border-color: #404040 !important;
+      --in-content-page-background: #1f1f1f !important;
+      accent-color: #2b88d8 !important;
+    }
+  }
+  @-moz-document url-prefix("about:blank") {
+    body { color: #f0f0f0; }
+    a { color: #6cb8f6; }
+    blockquote[type="cite"] { border-inline-start-color: #29496b !important; color: #adadad; }
+  }
+  @-moz-document url-prefix("about:addressbook") {
+    :root {
+      color-scheme: dark;
+      --cb-blue:#2b88d8; --cb-blue-hover:#479ef5; --cb-canvas:#1f1f1f; --cb-panel:#292929;
+      --cb-sel:#1f3347; --cb-sel-strong:#29496b; --cb-hover:#333333; --cb-hover-blue:#243447;
+      --cb-border:#404040; --cb-border-soft:#333333; --cb-text:#f0f0f0; --cb-text-dim:#adadad;
+      --primary:#2b88d8 !important; --color-primary-default:#2b88d8 !important; --color-primary-hover:#479ef5 !important;
+      --text-color-accent-primary:#6cb8f6 !important; --text-color-accent-primary-selected:#6cb8f6 !important;
+      --icon-color-primary:#6cb8f6 !important; --focus-outline-color:#2b88d8 !important;
+      --toolbar-field-focus-border-color:#2b88d8 !important; --link-color:#6cb8f6 !important; accent-color:#2b88d8;
+      --cb-shadow-2:0 0 2px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.5);
+    }
+    * { scrollbar-color:#6b6b6b transparent; }
+  }
+}

@@ -1,0 +1,9 @@
+# backups made by install.ps1
+*.bak
+
+# OS and editor files
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,954 @@
+/* ==========================================================================
+   Cobalt: a clean, modern skin for Thunderbird (built and tested on 161, Windows 11)
+   MIT License
+   - one blue header, grey canvas, white rounded panels
+   - flat message list, blue selection indicator, Fluent motion
+   ========================================================================== */
+
+:root {
+  --cb-blue:        #0f6cbd;
+  --cb-blue-hover:  #115ea3;
+  --cb-blue-press:  #0f548c;
+  --cb-brand-bg:    #0f6cbd;
+  --cb-canvas:      #f5f5f5;
+  --cb-panel:       #ffffff;
+  --cb-rail:        #ebebeb;
+  --cb-sel:         #ebf3fc;
+  --cb-sel-strong:  #cfe4fa;
+  --cb-hover:       #f5f5f5;
+  --cb-hover-blue:  #f0f6fc;
+  --cb-border:      #e0e0e0;
+  --cb-border-soft: #ededed;
+  --cb-text:        #242424;
+  --cb-text-2:      #424242;
+  --cb-text-dim:    #616161;
+  --cb-radius:      4px;
+  --cb-radius-lg:   8px;
+  --cb-ease:        cubic-bezier(0.33, 0, 0.67, 1);
+  --cb-ease-out:    cubic-bezier(0.1, 0.9, 0.2, 1);
+  --cb-font: "Segoe UI Variable Text", "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --cb-shadow-2: 0 0 2px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.14);
+  --cb-shadow-16: 0 0 2px rgba(0,0,0,.12), 0 8px 16px rgba(0,0,0,.14);
+
+  /* Thunderbird tokens */
+  --toolbar-bgcolor:            var(--cb-canvas) !important;
+  --toolbar-color:              var(--cb-text) !important;
+  --sidebar-background-color:   var(--cb-panel) !important;
+  --layout-background-0:        var(--cb-canvas) !important;
+  --layout-background-1:        var(--cb-panel) !important;
+  --layout-background-2:        var(--cb-panel) !important;
+  --layout-border:              var(--cb-border) !important;
+  --selected-item-color:        var(--cb-sel) !important;
+  --selected-item-text-color:   var(--cb-text) !important;
+  --tree-view-bg:               var(--cb-panel) !important;
+  --in-content-primary-button-background:       var(--cb-blue) !important;
+  --in-content-primary-button-background-hover: var(--cb-blue-hover) !important;
+  --in-content-accent-color:    var(--cb-blue) !important;
+  --link-color:                 var(--cb-blue) !important;
+  --accent-color:               var(--cb-blue) !important;
+  --button-hover-background-color: rgba(0,0,0,.06) !important;
+  --button-active-background-color: rgba(0,0,0,.1) !important;
+}
+
+* { font-family: var(--cb-font); }
+
+/* ========== HEADER: menubar + tabs + unified toolbar = one blue bar ======= */
+#toolbar-menubar, #tabs-toolbar, #titlebar, #unifiedToolbarContainer, #unifiedToolbar {
+  background: var(--cb-brand-bg) !important;
+  color: #fff !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+#toolbar-menubar { min-height: 26px; }
+#toolbar-menubar menubar > menu {
+  color: #fff !important; border-radius: var(--cb-radius) !important;
+  transition: background-color .1s var(--cb-ease);
+}
+#toolbar-menubar menubar > menu:hover,
+#toolbar-menubar menubar > menu[open] { background: rgba(255,255,255,.18) !important; }
+
+/* Tabs: selected tab is a white-ish pill for the active tab */
+#tabmail-tabs { padding-inline: 8px; }
+.tabmail-tab {
+  background: transparent !important;
+  border: none !important;
+  border-radius: var(--cb-radius-lg) var(--cb-radius-lg) 0 0 !important;
+  margin: 3px 2px 0 !important;
+  color: #fff !important;
+  transition: background-color .15s var(--cb-ease);
+}
+.tabmail-tab *, .tab-label, .tab-close-button { color: inherit !important; }
+.tabmail-tab:not([selected="true"]):hover { background: rgba(255,255,255,.18) !important; }
+.tabmail-tab[selected="true"] {
+  background: var(--cb-canvas) !important; color: var(--cb-text) !important;
+}
+.tabmail-tab[selected="true"] .tab-label { font-weight: 600; }
+.tab-background, .tab-line { display: none !important; }
+
+/* Unified toolbar buttons (white on blue) */
+#unifiedToolbar { padding-block: 5px !important; }
+#unifiedToolbar .unified-toolbar-button,
+#unifiedToolbar toolbarbutton, #unifiedToolbar button {
+  color: #fff !important;
+  border-radius: var(--cb-radius) !important;
+  transition: background-color .1s var(--cb-ease);
+  --button-hover-background-color: rgba(255,255,255,.18) !important;
+  --button-active-background-color: rgba(255,255,255,.28) !important;
+}
+#unifiedToolbar .unified-toolbar-button *, #unifiedToolbar toolbarbutton * { color: #fff !important; }
+#unifiedToolbar .unified-toolbar-button:hover,
+#unifiedToolbar toolbarbutton:hover { background: rgba(255,255,255,.18) !important; }
+#unifiedToolbar .unified-toolbar-button:active { background: rgba(255,255,255,.28) !important; }
+#unifiedToolbar img, #unifiedToolbar .button-icon, #unifiedToolbar svg {
+  -moz-context-properties: fill, stroke, fill-opacity; fill: currentColor !important;
+}
+/* "Write" = prominent white button, like New mail */
+#unifiedToolbar [item-id="write-button"] .unified-toolbar-button,
+#unifiedToolbar #button-write {
+  background: #fff !important; color: var(--cb-blue) !important;
+  font-weight: 600; padding-inline: 14px !important;
+  border-radius: var(--cb-radius) !important;
+}
+#unifiedToolbar [item-id="write-button"] * { color: var(--cb-blue) !important; }
+#unifiedToolbar [item-id="write-button"] .unified-toolbar-button:hover { background: #f0f6fc !important; }
+
+/* Centered white search box */
+#unifiedToolbar search-bar input,
+#unifiedToolbar .search-bar input, .searchBox input {
+  background: rgba(255,255,255,.92) !important; color: var(--cb-text) !important;
+  border: 1px solid transparent !important; border-radius: var(--cb-radius) !important;
+  transition: background-color .15s var(--cb-ease), box-shadow .15s var(--cb-ease);
+}
+#unifiedToolbar search-bar input:hover { background: #fff !important; }
+#unifiedToolbar search-bar input:focus {
+  background: #fff !important; box-shadow: 0 0 0 1px var(--cb-blue), 0 2px 0 var(--cb-blue) !important;
+}
+#unifiedToolbar search-bar *, #unifiedToolbar search-bar input::placeholder { color: var(--cb-text-dim) !important; }
+
+/* ========== CANVAS + ROUNDED PANELS ======================================= */
+#tabpanelcontainer, #tabmail, #mailContent, #messengerBody, #threePaneContainer, #folderPaneBox {
+  background: var(--cb-canvas) !important;
+}
+#threePane, #threePaneContainer { gap: 0 !important; }
+#folderPane, #threadPane, #messagePane, #messagepane, #messageBrowser, #multiMessageBrowser {
+  background: var(--cb-panel) !important;
+}
+#folderPane, #threadPane, #messagePane {
+  border: 1px solid var(--cb-border-soft) !important;
+  border-radius: var(--cb-radius-lg) !important;
+  overflow: hidden;
+  box-shadow: var(--cb-shadow-2);
+}
+#folderPane { margin: 6px 3px 6px 6px !important; background: var(--cb-panel) !important; }
+#threadPane { margin: 6px 3px !important; }
+#messagePane { margin: 6px 6px 6px 3px !important; }
+splitter, #folderPaneSplitter, #messagePaneSplitter {
+  background: transparent !important; border: none !important;
+  min-width: 0 !important;
+}
+
+/* ========== SPACES RAIL =================================================== */
+#spacesToolbar, #spacesToolbarContainer, #spacesPinnedButton {
+  background: var(--cb-canvas) !important; border: none !important;
+}
+.spaces-toolbar-button, #spacesToolbar toolbarbutton, #spacesToolbar button {
+  border-radius: var(--cb-radius) !important; margin: 2px 4px !important;
+  color: var(--cb-text-2) !important; position: relative;
+  transition: background-color .12s var(--cb-ease), color .12s var(--cb-ease);
+}
+.spaces-toolbar-button:hover { background: rgba(0,0,0,.06) !important; }
+.spaces-toolbar-button.current, .spaces-toolbar-button[aria-selected="true"] {
+  background: var(--cb-panel) !important; color: var(--cb-blue) !important; box-shadow: var(--cb-shadow-2);
+}
+.spaces-toolbar-button.current::before {
+  content: ""; position: absolute; inset-inline-start: -4px; top: 9px; bottom: 9px;
+  width: 3px; border-radius: 2px; background: var(--cb-blue);
+}
+.spaces-toolbar-button img, .spaces-toolbar-button svg { -moz-context-properties: fill, stroke; fill: currentColor; stroke: currentColor; }
+
+/* ========== FOLDER PANE =================================================== */
+#folderPane, #folderTree { background: var(--cb-panel) !important; color: var(--cb-text) !important; }
+#folderPaneHeaderBar, #folderPaneHeader {
+  background: transparent !important; border: none !important;
+  padding: 6px 8px 2px !important;
+}
+#folderPaneHeaderBar button { border-radius: var(--cb-radius) !important; }
+#folderPaneHeaderBar #folderPaneWriteMessage,
+#folderPaneWriteMessage {
+  background: var(--cb-blue) !important; color: #fff !important;
+  border: none !important; font-weight: 600; box-shadow: none !important;
+  padding-inline: 14px !important;
+  transition: background-color .1s var(--cb-ease);
+}
+#folderPaneWriteMessage img, #folderPaneWriteMessage .button-icon, #folderPaneWriteMessage svg {
+  -moz-context-properties: fill, stroke; fill: #fff !important; stroke: #fff !important; color: #fff !important;
+}
+#folderPaneWriteMessage:hover { background: var(--cb-blue-hover) !important; }
+#folderPaneWriteMessage:active { background: var(--cb-blue-press) !important; }
+#folderPaneWriteMessage * { color: #fff !important; }
+
+#folderTree li > .container, #folderTree .folder-row {
+  position: relative;
+  border-radius: var(--cb-radius) !important;
+  margin: 1px 6px !important;
+  min-height: 32px;
+  color: var(--cb-text) !important;
+  transition: background-color .1s var(--cb-ease);
+}
+#folderTree li:hover > .container { background: var(--cb-hover) !important; }
+#folderTree li.selected > .container,
+#folderTree li.selected:focus-within > .container {
+  background: var(--cb-sel) !important; color: var(--cb-text) !important; font-weight: 600;
+}
+#folderTree li.selected > .container::before {
+  content: ""; position: absolute; inset-inline-start: 0; top: 8px; bottom: 8px;
+  width: 3px; border-radius: 2px; background: var(--cb-blue);
+  animation: cb-indicator .2s var(--cb-ease-out);
+}
+@keyframes cb-indicator { from { transform: scaleY(.3); opacity: 0 } to { transform: scaleY(1); opacity: 1 } }
+
+/* Counts: plain blue numbers, no pills */
+#folderTree .folder-count, #folderTree .folder-count-badge, #folderTree .unread-count,
+#folderTree .total-count, #folderTree .count {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  color: var(--cb-text-dim) !important; font-size: 12px; font-weight: 400; min-width: 0;
+  padding-inline: 4px;
+}
+#folderTree .folder-count-badge.unread-count, #folderTree .unread-count,
+#folderTree li.unread .folder-count-badge {
+  color: var(--cb-blue) !important; font-weight: 600;
+}
+#folderTree li.unread > .container .name, #folderTree li.unread > .container .folder-name {
+  font-weight: 600;
+}
+/* Account headings */
+#folderTree li[data-server-type] > .container, #folderTree li.context-account > .container {
+  font-weight: 600; color: var(--cb-text) !important; font-size: 13px;
+}
+
+/* ========== MESSAGE LIST (cards view) ==================================== */
+#threadPane, #threadTree, #threadPane > tree-view { background: var(--cb-panel) !important; }
+#threadPaneHeaderBar, #threadPaneHeader, .thread-pane-header, #threadPane > .list-header {
+  background: var(--cb-panel) !important; border: none !important;
+  border-bottom: 1px solid var(--cb-border-soft) !important;
+  padding-inline: 12px !important;
+}
+#threadPaneHeaderBar button, #threadPaneHeader button {
+  border-radius: var(--cb-radius) !important; transition: background-color .1s var(--cb-ease);
+}
+#threadPaneHeaderBar button:hover, #threadPaneHeader button:hover { background: var(--cb-hover) !important; }
+
+#threadTree[rows="thread-card"] { padding-block: 0 !important; background: var(--cb-panel) !important; }
+#threadTree[rows="thread-card"] tr.card-layout {
+  background: var(--cb-panel) !important; outline-color: transparent !important;
+  transition: background-color .12s var(--cb-ease);
+}
+/* Flat row instead of the rounded card */
+#threadTree[rows="thread-card"] .card-container {
+  background: transparent !important;
+  border: none !important; border-bottom: 1px solid var(--cb-border-soft) !important;
+  border-radius: 0 !important; box-shadow: none !important; margin: 0 !important;
+  outline: none !important;
+  transition: background-color .12s var(--cb-ease), box-shadow .12s var(--cb-ease);
+}
+#threadTree[rows="thread-card"] .card-container::after { display: none !important; }
+#threadTree[rows="thread-card"] tr.card-layout:hover .card-container {
+  background: var(--cb-hover) !important; border-color: var(--cb-border-soft) !important;
+}
+#threadTree[rows="thread-card"] tr.card-layout.selected .card-container,
+#threadTree[rows="thread-card"] tr.card-layout.current.selected .card-container {
+  background: var(--cb-sel) !important; border-color: var(--cb-border-soft) !important;
+  box-shadow: inset 3px 0 0 var(--cb-blue) !important;
+}
+#threadTree[rows="thread-card"] tr.card-layout.selected:hover .card-container { background: var(--cb-sel-strong) !important; }
+#threadTree[rows="thread-card"] tr.card-layout.current:not(.selected) .card-container { box-shadow: none !important; }
+
+/* Type scale */
+#threadTree[rows="thread-card"] .sender  { font-size: 14px !important; color: var(--cb-text) !important; }
+#threadTree[rows="thread-card"] .subject { font-size: 13px !important; color: var(--cb-text-2) !important; }
+#threadTree[rows="thread-card"] .date    { font-size: 12px !important; color: var(--cb-text-dim) !important; }
+
+/* Unread: blue bold sender, bold dark subject, blue date, blue dot */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] {
+  --read-status-fill: var(--cb-blue) !important;
+  --read-status-stroke: var(--cb-blue) !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .sender {
+  color: var(--cb-blue) !important; font-weight: 600 !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .card-container .subject {
+  color: var(--cb-text) !important; font-weight: 600 !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="unread"] .date {
+  color: var(--cb-blue) !important; font-weight: 600;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="new"] .subject { color: var(--cb-blue) !important; }
+
+/* Hover actions: star, "more" and spam buttons appear on hover/selection */
+#threadTree[rows="thread-card"] .card-layout .tree-button-more,
+#threadTree[rows="thread-card"] .card-layout .button-star,
+#threadTree[rows="thread-card"] .card-layout .button-spam {
+  opacity: 0 !important; transition: opacity .12s var(--cb-ease);
+}
+#threadTree[rows="thread-card"] .card-layout:hover .tree-button-more,
+#threadTree[rows="thread-card"] .card-layout:hover .button-star,
+#threadTree[rows="thread-card"] .card-layout:hover .button-spam,
+#threadTree[rows="thread-card"] .card-layout.selected .tree-button-more,
+#threadTree[rows="thread-card"] .card-layout.selected .button-star,
+#threadTree[rows="thread-card"] .card-layout[data-properties~="flagged"] .button-star { opacity: 1 !important; }
+
+/* Table view (if switched) */
+#threadTree[rows="thread-row"] tr.table-layout { transition: background-color .12s var(--cb-ease); }
+#threadTree[rows="thread-row"] tr.table-layout:hover { background: var(--cb-hover) !important; }
+#threadTree[rows="thread-row"] tr.table-layout.selected { background: var(--cb-sel) !important; color: var(--cb-text) !important; }
+#threadTree[rows="thread-row"] tr.table-layout[data-properties~="unread"] { color: var(--cb-text) !important; }
+#threadTree thead th, #threadTree [is="tree-view-table-header-cell"] {
+  background: var(--cb-panel) !important; color: var(--cb-text-dim) !important;
+  border-bottom: 1px solid var(--cb-border-soft) !important; font-weight: 600; font-size: 12px;
+}
+
+/* ========== READING PANE HEADER =========================================== */
+#messagePane, #messageBrowser, #messagepane, #multiMessageBrowser { background: var(--cb-panel) !important; }
+#messageHeader, #messagepanebox, .main-header-area, .message-header-container, #headingWrapper {
+  background: var(--cb-panel) !important; color: var(--cb-text) !important;
+}
+#messageHeader { border: none !important; border-bottom: 1px solid var(--cb-border-soft) !important; padding-block: 6px !important; }
+#expandedsubjectBox, #expandedsubjectBox * { font-size: 20px !important; font-weight: 600 !important; color: var(--cb-text) !important; }
+.message-header-label { color: var(--cb-text-dim) !important; }
+.headerValue, .header-row-value { color: var(--cb-text) !important; }
+.header-recipient, .recipient-multi-line a { color: var(--cb-blue) !important; }
+.message-header-view-button, #messageHeader button, #headingWrapper button {
+  border-radius: var(--cb-radius) !important; color: var(--cb-text-2) !important;
+  transition: background-color .1s var(--cb-ease), color .1s var(--cb-ease);
+}
+.message-header-view-button:hover, #messageHeader button:hover, #headingWrapper button:hover {
+  background: var(--cb-hover-blue) !important; color: var(--cb-blue) !important;
+}
+.message-header-view-button img, #messageHeader button img {
+  -moz-context-properties: fill, stroke; fill: color-mix(in srgb, var(--cb-blue) 15%, transparent); stroke: currentColor;
+}
+#attachmentBar { background: var(--cb-canvas) !important; border-radius: var(--cb-radius) !important; border: none !important; }
+.recipient-avatar, .sender-avatar, .contact-avatar, .avatar {
+  border-radius: 50% !important; background: var(--cb-blue) !important; color: #fff !important;
+}
+
+/* ========== GENERIC CONTROLS ============================================== */
+button, menulist, input, textarea, select { border-radius: var(--cb-radius) !important; }
+button.primary, .primary-button, button[default="true"] {
+  background: var(--cb-blue) !important; color: #fff !important; border: none !important;
+  transition: background-color .1s var(--cb-ease);
+}
+button.primary:hover, button[default="true"]:hover { background: var(--cb-blue-hover) !important; }
+button.primary:active, button[default="true"]:active { background: var(--cb-blue-press) !important; }
+input:focus, textarea:focus, menulist:focus-visible {
+  outline: none !important; border-color: var(--cb-blue) !important;
+  box-shadow: 0 0 0 1px var(--cb-blue) !important;
+}
+menupopup, panel, .menupopup-arrowscrollbox {
+  --panel-background: #fff; --panel-border-color: var(--cb-border-soft);
+  --panel-border-radius: var(--cb-radius-lg); --panel-shadow: var(--cb-shadow-16);
+  --arrowpanel-background: #fff; --arrowpanel-border-radius: var(--cb-radius-lg);
+}
+menupopup { border-radius: var(--cb-radius-lg) !important; padding: 4px !important; }
+menuitem, menu { border-radius: var(--cb-radius) !important; margin-inline: 2px !important; padding-block: 6px !important; }
+menu:hover, menuitem:hover, menuitem[_moz-menuactive="true"], menu[_moz-menuactive="true"] {
+  background: var(--cb-hover-blue) !important; color: var(--cb-text) !important;
+}
+menuseparator { margin-block: 2px !important; }
+
+/* ========== STATUS BAR ==================================================== */
+#status-bar, #statusbar-display {
+  background: var(--cb-canvas) !important; color: var(--cb-text-dim) !important;
+  border-top: 1px solid var(--cb-border-soft) !important; min-height: 24px; font-size: 12px;
+}
+#status-bar * { color: var(--cb-text-dim) !important; }
+
+/* ========== SCROLLBARS ==================================================== */
+* { scrollbar-width: thin; scrollbar-color: #bdbdbd transparent; }
+
+/* ==========================================================================
+   COMPOSE WINDOW (scoped to #msgcomposeWindow)
+   ========================================================================== */
+#msgcomposeWindow { background: var(--cb-panel) !important; color: var(--cb-text) !important; }
+
+/* Blue title strip: menubar */
+#msgcomposeWindow #compose-toolbar-menubar2 { background: var(--cb-brand-bg) !important; color: #fff !important; border: none !important; }
+#msgcomposeWindow #compose-toolbar-menubar2 menubar > menu { color: #fff !important; border-radius: var(--cb-radius) !important; transition: background-color .1s var(--cb-ease); }
+#msgcomposeWindow #compose-toolbar-menubar2 menubar > menu:hover,
+#msgcomposeWindow #compose-toolbar-menubar2 menubar > menu[open] { background: rgba(255,255,255,.18) !important; }
+
+/* Action toolbar (Send / Attach / ...) */
+#msgcomposeWindow #compose-toolbox, #msgcomposeWindow #composeToolbar2 {
+  background: var(--cb-panel) !important; border: none !important;
+  border-bottom: 1px solid var(--cb-border-soft) !important; padding-block: 4px !important;
+}
+#msgcomposeWindow #composeToolbar2 toolbarbutton {
+  border-radius: var(--cb-radius) !important; color: var(--cb-text-2) !important;
+  transition: background-color .1s var(--cb-ease), color .1s var(--cb-ease);
+}
+#msgcomposeWindow #composeToolbar2 toolbarbutton:hover { background: var(--cb-hover-blue) !important; color: var(--cb-blue) !important; }
+#msgcomposeWindow #composeToolbar2 toolbarbutton:active { background: var(--cb-sel) !important; }
+#msgcomposeWindow #composeToolbar2 toolbarbutton img, #msgcomposeWindow #composeToolbar2 .toolbarbutton-icon {
+  -moz-context-properties: fill, stroke; fill: color-mix(in srgb, var(--cb-blue) 15%, transparent); stroke: currentColor;
+}
+/* Send = primary blue button */
+#msgcomposeWindow #button-send {
+  background: var(--cb-blue) !important; color: #fff !important; font-weight: 600;
+  padding-inline: 14px !important; border-radius: var(--cb-radius) !important;
+  margin-inline-end: 8px !important;
+}
+#msgcomposeWindow #button-send:hover { background: var(--cb-blue-hover) !important; color: #fff !important; }
+#msgcomposeWindow #button-send:active { background: var(--cb-blue-press) !important; }
+#msgcomposeWindow #button-send .toolbarbutton-icon, #msgcomposeWindow #button-send img {
+  fill: #fff !important; stroke: #fff !important; color: #fff !important;
+}
+#msgcomposeWindow #button-send * { color: #fff !important; }
+
+/* Address header area */
+#msgcomposeWindow #MsgHeadersToolbar, #msgcomposeWindow #recipientsContainer,
+#msgcomposeWindow #extraAddressRowsArea, #msgcomposeWindow #top-gradient-box, #msgcomposeWindow #composeContentBox {
+  background: var(--cb-panel) !important; border: none !important; color: var(--cb-text) !important;
+}
+#msgcomposeWindow #MsgHeadersToolbar { padding: 6px 12px 0 !important; }
+#msgcomposeWindow .address-row, #msgcomposeWindow #msgSubjectContainer, #msgcomposeWindow #identity-container {
+  border-bottom: 1px solid var(--cb-border-soft) !important; background: transparent !important;
+  min-height: 36px; align-items: center;
+}
+#msgcomposeWindow .address-row label, #msgcomposeWindow .address-label-container label,
+#msgcomposeWindow #subjectLabel-box label, #msgcomposeWindow #identityLabel {
+  color: var(--cb-text-dim) !important; font-size: 13px;
+}
+#msgcomposeWindow .address-row:focus-within, #msgcomposeWindow #msgSubjectContainer:focus-within {
+  border-bottom: 1px solid var(--cb-blue) !important; box-shadow: 0 1px 0 var(--cb-blue);
+}
+/* Recipient pills */
+#msgcomposeWindow mail-address-pill, #msgcomposeWindow .address-pill {
+  background: var(--cb-sel) !important; color: var(--cb-text) !important;
+  border: 1px solid transparent !important; border-radius: 12px !important; padding-inline: 8px !important;
+  transition: background-color .1s var(--cb-ease);
+}
+#msgcomposeWindow mail-address-pill:hover { background: var(--cb-sel-strong) !important; }
+#msgcomposeWindow mail-address-pill[selected] { background: var(--cb-blue) !important; color: #fff !important; }
+#msgcomposeWindow mail-address-pill[emailAddress][invalid], #msgcomposeWindow mail-address-pill.invalid-address {
+  background: #fdf3f4 !important; border-color: #c50f1f !important;
+}
+/* Inputs: borderless fields */
+#msgcomposeWindow .address-container input, #msgcomposeWindow #msgSubject,
+#msgcomposeWindow .address-row input {
+  background: transparent !important; border: none !important; box-shadow: none !important;
+  outline: none !important; color: var(--cb-text) !important;
+}
+#msgcomposeWindow #msgSubject { font-size: 16px !important; font-weight: 600 !important; }
+#msgcomposeWindow #msgIdentity { border: none !important; background: transparent !important; font-weight: 600; }
+#msgcomposeWindow #toggleRecipientsButton, #msgcomposeWindow .recipient-button, #msgcomposeWindow .addressingWidgetCell button {
+  color: var(--cb-blue) !important; border-radius: var(--cb-radius) !important;
+}
+#msgcomposeWindow .recipient-button:hover { background: var(--cb-hover-blue) !important; }
+
+/* Formatting toolbar */
+#msgcomposeWindow #FormatToolbox, #msgcomposeWindow #FormatToolbar {
+  background: var(--cb-canvas) !important; border: none !important;
+  border-block: 1px solid var(--cb-border-soft) !important; padding-inline: 8px !important;
+}
+#msgcomposeWindow #FormatToolbar toolbarbutton, #msgcomposeWindow #FormatToolbar menulist {
+  border-radius: var(--cb-radius) !important; color: var(--cb-text-2) !important;
+  transition: background-color .1s var(--cb-ease);
+}
+#msgcomposeWindow #FormatToolbar toolbarbutton:hover { background: rgba(0,0,0,.06) !important; }
+#msgcomposeWindow #FormatToolbar toolbarbutton[checked="true"], #msgcomposeWindow #FormatToolbar toolbarbutton[open="true"] {
+  background: var(--cb-sel-strong) !important; color: var(--cb-blue) !important;
+}
+
+/* Attachments */
+#msgcomposeWindow #attachmentArea, #msgcomposeWindow #attachmentBucket { background: var(--cb-canvas) !important; border: none !important; }
+#msgcomposeWindow #attachmentBucket richlistitem {
+  border-radius: var(--cb-radius) !important; margin: 2px 4px !important;
+  transition: background-color .1s var(--cb-ease);
+}
+#msgcomposeWindow #attachmentBucket richlistitem:hover { background: var(--cb-hover-blue) !important; }
+#msgcomposeWindow #attachmentBucket richlistitem[selected] { background: var(--cb-sel) !important; color: var(--cb-text) !important; }
+#msgcomposeWindow #attachmentSplitter, #msgcomposeWindow #headersSplitter { background: transparent !important; border: none !important; }
+
+/* Status / notifications */
+#msgcomposeWindow #status-bar, #msgcomposeWindow #compose-notification-bottom { background: var(--cb-canvas) !important; border-top: 1px solid var(--cb-border-soft) !important; }
+
+/* Compose: drop the boxed look around recipient inputs (underline-only) */
+#msgcomposeWindow .address-container, #msgcomposeWindow .address-row-input, #msgcomposeWindow .address-input-container {
+  border: none !important; box-shadow: none !important; background: transparent !important; outline: none !important;
+}
+#msgcomposeWindow .address-container:focus-within { box-shadow: none !important; }
+
+/* Compose fixes: readable selected pill, blue focus ring on attachment items */
+#msgcomposeWindow mail-address-pill[selected], #msgcomposeWindow mail-address-pill[selected] *,
+#msgcomposeWindow mail-address-pill[selected] .pill-label { color: #fff !important; }
+#msgcomposeWindow mail-address-pill:focus-visible { outline: 2px solid var(--cb-blue) !important; outline-offset: 1px; }
+#msgcomposeWindow #attachmentBucket richlistitem:focus-visible,
+#msgcomposeWindow #attachmentBucket:focus-within richlistitem[current] {
+  outline: 2px solid var(--cb-blue) !important; outline-offset: -2px; border-color: var(--cb-blue) !important;
+}
+
+/* ==========================================================================
+   CALENDAR  (variables are Thunderbird's own calendar theme hooks)
+   ========================================================================== */
+:root {
+  --viewBackground: #ffffff !important;
+  --viewColor: var(--cb-text) !important;
+  --viewBorderColor: #ececec !important;
+  --viewCalendarHeaderBackground: #ffffff !important;
+  --viewTimeBoxColor: var(--cb-text-dim) !important;
+  --viewWeekendBackground: #fafafa !important;
+  --viewOffTimeBackground: #fafafa !important;
+  --viewMonthOtherBackground: #fafafa !important;
+  --viewMonthDayOtherBackground: #fafafa !important;
+  --viewMonthDayOffLabelBackground: #fafafa !important;
+  --viewMonthWeekLabelBackground: #f5f5f5 !important;
+  --viewTodayBackground: #ffffff !important;
+  --viewTodayOffBackground: #f5faff !important;
+  --viewTodayWeekendBackground: #f5faff !important;
+  --viewTodayDayLabelBackground: var(--cb-sel) !important;
+  --viewTodayLabelBackground: var(--cb-blue) !important;
+  --viewTodayLabelColor: #ffffff !important;
+  --viewDayBoxSelectedBackground: #f5faff !important;
+  --viewDayBoxOffSelectedBackground: #f5faff !important;
+  --viewDayBoxOtherSelectedBackground: #f5faff !important;
+  --viewDayLabelSelectedBackground: var(--cb-sel-strong) !important;
+  --viewDayLabelSelectedColor: var(--cb-text) !important;
+  --viewHeaderSelectedBackground: var(--cb-sel) !important;
+  --viewDragboxBackground: var(--cb-blue) !important;
+  --viewDropshadowBackground: var(--cb-blue) !important;
+  --viewMonthDayBoxSelectedColor: var(--cb-blue) !important;
+  --viewHighlightBorderColor: var(--cb-blue) !important;
+  --calendar-bar-color-fallback: var(--cb-blue) !important;
+  --calendar-view-toggle-background: var(--cb-canvas) !important;
+  --calendar-view-toggle-selected-background: #ffffff !important;
+  --calendar-view-toggle-selected-hover-background: #ffffff !important;
+  --calendar-view-toggle-hover-background: #ebebeb !important;
+  --calendar-view-toggle-active-background: var(--cb-sel-strong) !important;
+  --calendar-view-toggle-border-color: transparent !important;
+}
+
+#calendarTabPanel, #calSidebar, #calendarContent, #calendarDisplayBox { background: var(--cb-canvas) !important; }
+#calSidebar, #calendarDisplayBox, #calendarContent > #view-box {
+  background: var(--cb-panel) !important;
+  border: 1px solid var(--cb-border-soft) !important;
+  border-radius: var(--cb-radius-lg) !important; overflow: hidden;
+  box-shadow: var(--cb-shadow-2); margin: 6px !important;
+}
+#view-box { background: var(--cb-panel) !important; border: none; }
+#calsidebar_splitter, #today-splitter { background: transparent !important; border: none !important; }
+
+/* View header: big title, outlined Today, segmented Day/Week/Month */
+#calendarViewHeader { background: var(--cb-panel) !important; border-bottom: 1px solid var(--cb-border-soft) !important; padding: 8px 12px !important; }
+#calendarViewHeader > div > span, .view-header { font-size: 20px !important; font-weight: 600 !important; color: var(--cb-text) !important; }
+#previousViewButton, #nextViewButton, #todayViewButton, .today-navigation-button {
+  border-radius: var(--cb-radius) !important; transition: background-color .1s var(--cb-ease);
+}
+#previousViewButton:hover, #nextViewButton:hover, .today-navigation-button:not([disabled]):hover { background: var(--cb-hover-blue) !important; }
+#todayViewButton { border: 1px solid var(--cb-border) !important; background: var(--cb-panel) !important; font-weight: 600; }
+#todayViewButton:hover { background: var(--cb-hover-blue) !important; border-color: var(--cb-blue) !important; color: var(--cb-blue) !important; }
+.calview-toggle { background: var(--cb-canvas) !important; border-radius: var(--cb-radius) !important; padding: 2px !important; }
+button.calview-toggle-item { border-radius: var(--cb-radius) !important; transition: background-color .12s var(--cb-ease), box-shadow .12s var(--cb-ease); }
+button.calview-toggle-item[aria-selected="true"] { box-shadow: var(--cb-shadow-2) !important; font-weight: 600; color: var(--cb-blue) !important; }
+
+/* Day / week grid */
+.day-column-heading { font-weight: 600; color: var(--cb-text-2) !important; }
+.day-column-today .day-column-heading { color: var(--cb-blue) !important; }
+.multiday-hour-box { border-color: var(--viewBorderColor) !important; }
+.timeIndicator, .multiday-timebar-now-indicator { border-color: #c50f1f !important; color: #c50f1f !important; }
+.multiday-timebar-time { font-size: 11px; color: var(--cb-text-dim) !important; }
+
+/* Month grid */
+.monthtable td, .monthtable th { border-color: var(--viewBorderColor) !important; }
+calendar-day-label { font-weight: 600; color: var(--cb-text-dim) !important; font-size: 12px; text-transform: none; }
+.calendar-month-day-box-date-label { border-radius: 50% !important; min-width: 24px; text-align: center; font-weight: 500; transition: background-color .12s var(--cb-ease); }
+.calendar-month-day-box-date-label[relation="today"] { background: var(--cb-blue) !important; color: #fff !important; font-weight: 600; }
+.calendar-month-day-box-other-month .calendar-month-day-box-date-label { color: #a6a6a6 !important; }
+calendar-month-day-box:hover { background-color: #fafcff; }
+
+/* Events: rounded blocks with a coloured left edge */
+calendar-event-box, calendar-editable-item, calendar-month-day-box-item { border-radius: var(--cb-radius) !important; }
+.calendar-item-container, .calendar-color-box { border-radius: var(--cb-radius) !important; box-shadow: none !important; transition: filter .12s var(--cb-ease), box-shadow .12s var(--cb-ease); }
+calendar-event-box:hover .calendar-item-container, calendar-month-day-box-item:hover .calendar-color-box { filter: brightness(.96); box-shadow: var(--cb-shadow-2) !important; }
+.event-name-label { font-weight: 600; font-size: 12px; }
+
+/* Mini month */
+calendar-minimonth { background: transparent !important; }
+.minimonth-month-name, .minimonth-year-name { font-weight: 600; color: var(--cb-text) !important; }
+.minimonth-nav-btn, .minimonth-header-btn { border-radius: var(--cb-radius) !important; transition: background-color .1s var(--cb-ease); }
+.minimonth-nav-btn:hover { background: var(--cb-hover-blue) !important; color: var(--cb-blue) !important; }
+.minimonth-day { border-radius: 50% !important; transition: background-color .1s var(--cb-ease); }
+.minimonth-day:hover { background: var(--cb-hover-blue) !important; }
+.minimonth-day[selected] { background: var(--cb-sel-strong) !important; color: var(--cb-text) !important; }
+.minimonth-day[today] { background: var(--cb-blue) !important; color: #fff !important; font-weight: 600; }
+
+/* Today pane + task tree */
+#today-pane-panel, #agenda-panel { background: var(--cb-panel) !important; color: var(--cb-text) !important; }
+#today-pane-panel > .sidebar-header { background: var(--cb-panel) !important; border-bottom: 1px solid var(--cb-border-soft) !important; }
+
+/* ==========================================================================
+   CALENDAR EVENTS: tint style (pale fill, dark text, coloured left edge)
+   Uses each calendar's own colour via --item-backcolor.
+   ========================================================================== */
+.calendar-color-box {
+  background-color: color-mix(in srgb, var(--item-backcolor, var(--cb-blue)) 16%, #ffffff) !important;
+  color: var(--cb-text) !important;
+  box-shadow: inset 4px 0 0 var(--item-backcolor, var(--cb-blue)) !important;
+  border-radius: var(--cb-radius) !important;
+  padding-inline-start: 4px;
+}
+.calendar-color-box *, .calendar-color-box .event-name-label, .calendar-color-box .location-desc { color: var(--cb-text) !important; }
+.calendar-color-box .location-desc { color: var(--cb-text-dim) !important; }
+calendar-event-box:hover .calendar-color-box, calendar-month-day-box-item:hover .calendar-color-box {
+  background-color: color-mix(in srgb, var(--item-backcolor, var(--cb-blue)) 26%, #ffffff) !important;
+  filter: none !important;
+}
+calendar-event-box[selected] .calendar-color-box, calendar-month-day-box-item[selected] .calendar-color-box,
+.calendar-color-box[selected] {
+  background-color: var(--item-backcolor, var(--cb-blue)) !important; color: #fff !important;
+  box-shadow: inset 4px 0 0 rgba(0,0,0,.25) !important;
+}
+calendar-event-box[selected] .calendar-color-box *, calendar-month-day-box-item[selected] .calendar-color-box *,
+.calendar-color-box[selected] * { color: #fff !important; }
+/* All-day items keep the same tint (override the double inset ring) */
+calendar-month-day-box calendar-month-day-box-item[allday="true"].calendar-color-box {
+  box-shadow: inset 4px 0 0 var(--item-backcolor, var(--cb-blue)) !important;
+}
+.today-subpane .calendar-color-box, #agenda-panel .calendar-color-box { box-shadow: inset 4px 0 0 var(--item-backcolor, var(--cb-blue)) !important; }
+
+/* ==========================================================================
+   EVENT / TASK DIALOG (calendar-event-dialog.xhtml)
+   ========================================================================== */
+#calendar-event-dialog, #calendar-task-dialog, #calendar-event-dialog-inner, #calendar-task-dialog-inner,
+#calendar-event-summary-dialog, #calendar-item-panel-iframe {
+  background: var(--cb-panel) !important; color: var(--cb-text) !important;
+}
+/* Toolbar */
+#calendar-event-dialog-inner toolbar, #calendar-task-dialog-inner toolbar, .cal-event-toolbar, #event-toolbar {
+  background: var(--cb-panel) !important; border: none !important;
+  border-bottom: 1px solid var(--cb-border-soft) !important; padding: 4px 8px !important;
+}
+.cal-event-toolbarbutton {
+  border-radius: var(--cb-radius) !important; color: var(--cb-text-2) !important;
+  transition: background-color .1s var(--cb-ease), color .1s var(--cb-ease);
+}
+.cal-event-toolbarbutton:not([disabled]):hover { background: var(--cb-hover-blue) !important; color: var(--cb-blue) !important; }
+.cal-event-toolbarbutton:not([disabled]):active { background: var(--cb-sel) !important; }
+.cal-event-toolbarbutton .toolbarbutton-icon, .cal-event-toolbarbutton img {
+  -moz-context-properties: fill, stroke; fill: color-mix(in srgb, var(--cb-blue) 15%, transparent); stroke: currentColor;
+}
+/* Save & Close = primary */
+#button-saveandclose, #saveandcloseButton {
+  background: var(--cb-blue) !important; color: #fff !important; font-weight: 600;
+  padding-inline: 12px !important; margin-inline-end: 6px !important;
+}
+#button-saveandclose:not([disabled]):hover { background: var(--cb-blue-hover) !important; color: #fff !important; }
+#button-saveandclose[disabled] { background: color-mix(in srgb, var(--cb-blue) 35%, #fff) !important; color: #fff !important; }
+#button-saveandclose *, #saveandcloseButton * { color: #fff !important; }
+#button-saveandclose .toolbarbutton-icon { fill: #fff !important; stroke: #fff !important; }
+#button-delete, #deleteButton { color: #c50f1f !important; }
+#button-delete:hover { background: #fdf3f4 !important; }
+
+/* Form grid */
+#event-grid th, #event-grid label, label.label { color: var(--cb-text-dim) !important; font-size: 13px; }
+#event-grid td, #event-grid th { padding-block: 3px !important; }
+#item-title, .item-title {
+  font-size: 18px !important; font-weight: 600 !important;
+}
+.event-input-td > input, #item-title, #item-location, .item-location, #item-categories-textbox,
+#event-grid input[type="text"], .datepicker-text-class {
+  background: var(--cb-panel) !important; border: 1px solid var(--cb-border) !important;
+  border-radius: var(--cb-radius) !important; box-shadow: none !important; color: var(--cb-text) !important;
+  transition: border-color .12s var(--cb-ease), box-shadow .12s var(--cb-ease);
+}
+.event-input-td > input:hover, #item-title:hover, #item-location:hover { border-color: #bdbdbd !important; }
+.event-input-td > input:focus, #item-title:focus, #item-location:focus, #event-grid input[type="text"]:focus {
+  border-color: var(--cb-blue) !important; box-shadow: 0 0 0 1px var(--cb-blue) !important; outline: none !important;
+}
+/* Dropdowns */
+#item-calendar, .item-calendar, #item-categories, #item-repeat, .item-alarm, #todo-status, .datepicker-menulist, #event-grid menulist {
+  background: var(--cb-panel) !important; border: 1px solid var(--cb-border) !important;
+  border-radius: var(--cb-radius) !important; color: var(--cb-text) !important; box-shadow: none !important;
+  transition: border-color .12s var(--cb-ease), background-color .12s var(--cb-ease);
+}
+#item-calendar:hover, #item-categories:hover, #item-repeat:hover, .item-alarm:hover, .datepicker-menulist:hover,
+#event-grid menulist:hover { background: var(--cb-hover-blue) !important; border-color: var(--cb-blue) !important; }
+#event-grid checkbox { accent-color: var(--cb-blue); }
+.item-location-link, .item-location-link > label { color: var(--cb-blue) !important; }
+/* Tabs: Description / Attachments / Attendees */
+#event-grid-tabbox tab, #event-grid-tabbox tabs > tab {
+  border-radius: var(--cb-radius) var(--cb-radius) 0 0 !important; color: var(--cb-text-2) !important;
+  transition: background-color .1s var(--cb-ease);
+}
+#event-grid-tabbox tab:hover { background: var(--cb-hover-blue) !important; }
+#event-grid-tabbox tab[selected="true"] { background: var(--cb-sel) !important; color: var(--cb-blue) !important; font-weight: 600; box-shadow: inset 0 -2px 0 var(--cb-blue); }
+/* Description formatting bar */
+#calendar-event-dialog #FormatToolbox, #calendar-event-dialog #FormatToolbar,
+#calendar-task-dialog #FormatToolbar { background: var(--cb-canvas) !important; border: none !important; border-block: 1px solid var(--cb-border-soft) !important; }
+#calendar-event-dialog .formatting-button, #calendar-task-dialog .formatting-button { border-radius: var(--cb-radius) !important; }
+#calendar-event-dialog .formatting-button:hover { background: rgba(0,0,0,.06) !important; }
+
+/* ==========================================================================
+   TASKS: list, details pane, add-task bar
+   ========================================================================== */
+.calendar-task-tree { background: var(--cb-panel) !important; color: var(--cb-text) !important; border: none !important; }
+.calendar-task-tree > treechildren::-moz-tree-row { border-bottom: 1px solid var(--cb-border-soft) !important; min-height: 32px; }
+.calendar-task-tree > treechildren::-moz-tree-row(hover) { background-color: var(--cb-hover) !important; }
+.calendar-task-tree > treechildren::-moz-tree-row(selected) { background-color: var(--cb-sel) !important; }
+.calendar-task-tree > treechildren::-moz-tree-row(selected, focus) { background-color: var(--cb-sel-strong) !important; }
+.calendar-task-tree > treechildren::-moz-tree-cell-text { color: var(--cb-text) !important; }
+.calendar-task-tree > treechildren::-moz-tree-cell-text(selected),
+.calendar-task-tree > treechildren::-moz-tree-cell-text(selected, focus) { color: var(--cb-text) !important; }
+.calendar-task-tree > treechildren::-moz-tree-cell-text(inprogress),
+.calendar-task-tree > treechildren::-moz-tree-cell-text(inprogress, selected),
+.calendar-task-tree > treechildren::-moz-tree-cell-text(inprogress, selected, focus) { color: var(--cb-blue) !important; }
+.calendar-task-tree > treechildren::-moz-tree-cell-text(overdue),
+.calendar-task-tree > treechildren::-moz-tree-cell-text(overdue, selected),
+.calendar-task-tree > treechildren::-moz-tree-cell-text(overdue, selected, focus) { color: #c50f1f !important; }
+.calendar-task-tree > treechildren::-moz-tree-cell-text(completed) { color: var(--cb-text-dim) !important; text-decoration: line-through; }
+.calendar-task-tree treecol, .calendar-task-tree treecols { background: var(--cb-panel) !important; color: var(--cb-text-dim) !important; font-weight: 600; border-bottom: 1px solid var(--cb-border-soft) !important; }
+
+#task-addition-box, #calendar-task-details-container, #calendar-task-details, #calendar-task-details-box {
+  background: var(--cb-panel) !important; color: var(--cb-text) !important; border-color: var(--cb-border-soft) !important;
+}
+#calendar-add-task-button { border-radius: var(--cb-radius) !important; color: var(--cb-blue) !important; font-weight: 600; transition: background-color .1s var(--cb-ease); }
+#calendar-add-task-button:not([disabled]):hover { background: var(--cb-hover-blue) !important; }
+.task-edit-field, #view-task-edit-field, #unifinder-task-edit-field {
+  border: 1px solid var(--cb-border) !important; border-radius: var(--cb-radius) !important; background: var(--cb-panel) !important;
+}
+.task-edit-field:focus, #view-task-edit-field:focus { border-color: var(--cb-blue) !important; box-shadow: 0 0 0 1px var(--cb-blue) !important; }
+#task-actions-toolbar > .message-header-view-button, #task-actions-category, #task-actions-markcompleted, #task-actions-priority, #calendar-delete-task-button {
+  border-radius: var(--cb-radius) !important; color: var(--cb-text-2) !important;
+  transition: background-color .1s var(--cb-ease), color .1s var(--cb-ease);
+}
+#task-actions-toolbar > .message-header-view-button:hover, #task-actions-category:hover, #task-actions-markcompleted:hover, #task-actions-priority:hover {
+  background: var(--cb-hover-blue) !important; color: var(--cb-blue) !important;
+}
+#calendar-delete-task-button { color: #c50f1f !important; }
+#calendar-delete-task-button:hover { background: #fdf3f4 !important; }
+#calendar-task-details-title { font-size: 18px !important; font-weight: 600 !important; }
+.task-details-name { color: var(--cb-text-dim) !important; }
+
+/* ==========================================================================
+   REMINDER (alarm) DIALOG
+   ========================================================================== */
+#calendar-alarm-dialog, #alarm-richlist, #alarm-actionbar { background: var(--cb-panel) !important; color: var(--cb-text) !important; }
+#alarm-richlist { border: none !important; }
+richlistitem[is="calendar-alarm-widget-richlistitem"] {
+  border-radius: var(--cb-radius) !important; margin: 4px 8px !important; border: 1px solid var(--cb-border-soft) !important;
+  transition: background-color .12s var(--cb-ease);
+}
+richlistitem[is="calendar-alarm-widget-richlistitem"]:hover { background: var(--cb-hover) !important; }
+richlistitem[is="calendar-alarm-widget-richlistitem"][selected] {
+  background: var(--cb-sel) !important; color: var(--cb-text) !important; box-shadow: inset 3px 0 0 var(--cb-blue);
+}
+richlistitem[is="calendar-alarm-widget-richlistitem"][selected] .alarm-title-label { color: var(--cb-text) !important; font-weight: 600; }
+.alarm-details-label { color: var(--cb-blue) !important; }
+
+/* Neutral Fluent buttons in calendar dialogs (Dismiss / Snooze / OK / Cancel) */
+#calendar-alarm-dialog button, #calendar-event-dialog button.dialog-button, .snooze-popup-button {
+  background: var(--cb-panel) !important; color: var(--cb-text) !important;
+  border: 1px solid #d1d1d1 !important; border-radius: var(--cb-radius) !important; box-shadow: none !important;
+  min-height: 28px; transition: background-color .1s var(--cb-ease), border-color .1s var(--cb-ease);
+}
+#calendar-alarm-dialog button:hover { background: var(--cb-hover) !important; border-color: #b3b3b3 !important; }
+#calendar-alarm-dialog button:active { background: var(--cb-sel) !important; }
+#calendar-alarm-dialog #alarm-dismiss-all-button, #calendar-alarm-dialog .alarm-action-buttons button:last-child {
+  background: var(--cb-blue) !important; color: #fff !important; border-color: var(--cb-blue) !important; font-weight: 600;
+}
+#calendar-alarm-dialog #alarm-dismiss-all-button:hover { background: var(--cb-blue-hover) !important; }
+
+/* Checkboxes and radios in the accent blue (Thunderbird defaults to green) */
+input[type="checkbox"], input[type="radio"], checkbox, radio, .checkbox-check {
+  accent-color: var(--cb-blue) !important;
+}
+:root {
+  --checkbox-checked-bgcolor: var(--cb-blue) !important;
+  --checkbox-checked-hover-bgcolor: var(--cb-blue-hover) !important;
+  --checkbox-checked-active-bgcolor: var(--cb-blue-press) !important;
+  --checkbox-checked-border-color: var(--cb-blue) !important;
+}
+
+/* ==========================================================================
+   TODAY PANE (right-hand Tasks / Events panel): rounded white panel
+   ========================================================================== */
+#today-pane-panel {
+  background: var(--cb-panel) !important;
+  border: 1px solid var(--cb-border-soft) !important;
+  border-radius: var(--cb-radius-lg) !important;
+  box-shadow: var(--cb-shadow-2);
+  overflow: hidden;
+  margin: 6px 6px 6px 3px !important;
+}
+#today-pane-panel > vbox, #today-pane-panel #agenda-panel { background: var(--cb-panel) !important; }
+#today-pane-panel > .sidebar-header, #today-pane-panel .sidebar-header {
+  background: var(--cb-panel) !important; border: none !important;
+  border-bottom: 1px solid var(--cb-border-soft) !important; padding: 6px 8px !important;
+}
+#today-pane-header { font-size: 16px !important; font-weight: 600 !important; color: var(--cb-text) !important; }
+.today-pane-cycler, #today-closer, .miniday-nav-buttons {
+  border-radius: var(--cb-radius) !important; transition: background-color .1s var(--cb-ease);
+}
+.today-pane-cycler:hover, #today-closer:hover, .miniday-nav-buttons:hover { background: var(--cb-hover-blue) !important; }
+#today-splitter { background: transparent !important; border: none !important; min-width: 0 !important; }
+
+/* Inline "Click here to add a new task" field */
+.input-container {
+  background: transparent !important; border: none !important; padding: 6px 8px !important;
+}
+.input-container html|input, .input-container input, #view-task-edit-field, #unifinder-task-edit-field {
+  background: var(--cb-panel) !important; border: 1px solid var(--cb-border) !important;
+  border-radius: var(--cb-radius) !important; box-shadow: none !important; padding: 6px 10px !important;
+  min-height: 30px; color: var(--cb-text) !important;
+  transition: border-color .12s var(--cb-ease), box-shadow .12s var(--cb-ease);
+}
+.input-container html|input:hover, .input-container input:hover { border-color: #bdbdbd !important; }
+.input-container html|input:focus, .input-container input:focus, #view-task-edit-field:focus {
+  border-color: var(--cb-blue) !important; box-shadow: 0 0 0 1px var(--cb-blue) !important; outline: none !important;
+}
+.input-container html|input::placeholder, .input-container input::placeholder { color: var(--cb-text-dim) !important; }
+
+/* ==========================================================================
+   UX FIXES (found in the end-to-end test pass)
+   ========================================================================== */
+
+/* 1. Long unbroken task titles must wrap inside the details pane, not widen the layout.
+      Every box in the chain needs min-width:0 so it may shrink below its content width. */
+#calendar-task-box, #calendar-task-box > vbox, #calendar-task-details-container,
+#calendar-task-details-container > *, #calendar-task-details, #calendar-task-details-box,
+#calendar-task-details-description-wrapper, #calendar-task-tree {
+  min-width: 0 !important; max-width: 100% !important;
+}
+#calendar-task-box { overflow: hidden !important; }
+#calendar-task-details-box, #calendar-task-details-grid { flex: 1 1 0 !important; }
+#calendar-task-details-title, .task-details-value, #calendar-task-details-grid td {
+  overflow-wrap: break-word !important; word-break: normal !important; min-width: 0 !important;
+}
+#calendar-task-details-grid { width: 100% !important; }
+
+#calendarContent, #calendarDisplayBox, #calendarTabPanel, #calendar-task-box {
+  min-width: 0 !important;
+}
+#calendarDisplayBox { flex: 1 1 0 !important; width: 0 !important; }
+/* Backstop: cap the title by window width (sidebar + today pane + margins ~ 520px) so it wraps */
+#calendar-task-details-title {
+  min-width: 12em !important; max-width: min(24em, calc(100vw - 520px)) !important;
+  overflow-wrap: break-word !important; word-break: normal !important; white-space: normal !important;
+}
+
+/* Text selection: blue instead of Thunderbird's teal */
+::selection { background: var(--cb-sel-strong) !important; color: var(--cb-text) !important; }
+
+/* 2. Thunderbird's "primary" tokens are green by default: map them to the accent blue */
+:root {
+  --primary: var(--cb-blue) !important;
+  --color-primary-default: var(--cb-blue) !important;
+  --color-primary-hover: var(--cb-blue-hover) !important;
+  --color-primary-pressed: var(--cb-blue-press) !important;
+  --text-color-accent-primary: var(--cb-blue) !important;
+  --text-color-accent-primary-selected: var(--cb-blue) !important;
+  --icon-color-primary: var(--cb-blue) !important;
+  --focus-outline-color: var(--cb-blue) !important;
+  --toolbar-field-focus-border-color: var(--cb-blue) !important;
+}
+
+/* 3. Threads with unread replies: blue marker instead of green */
+#threadTree[rows="thread-card"] .card-layout[data-properties~="hasUnread"] button.twisty::before {
+  fill: var(--cb-blue) !important; stroke: var(--cb-blue) !important;
+}
+#threadTree[rows="thread-card"] .card-layout[data-properties~="hasUnread"] :is(.replies-icon, .thread-replies) {
+  color: var(--cb-blue) !important;
+}
+#threadTree[rows="thread-card"] .card-layout { --unread-color: var(--cb-blue) !important; }
+
+/* 4. Compose pill "not in address book" marker: blue dot */
+#msgcomposeWindow .pill-indicator { fill: var(--cb-blue) !important; stroke: var(--cb-panel) !important; }
+
+/* ==========================================================================
+   DARK VARIANT  (follows Thunderbird's theme: Dark, or System theme on a dark OS)
+   Re-points the tokens above, then overrides the few hard-coded light values.
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --cb-blue:        #2b88d8;
+    --cb-blue-hover:  #479ef5;
+    --cb-blue-press:  #1c6fb8;
+    --cb-brand-bg:    #0b3f6b;
+    --cb-canvas:      #1f1f1f;
+    --cb-panel:       #292929;
+    --cb-rail:        #141414;
+    --cb-sel:         #1f3347;
+    --cb-sel-strong:  #29496b;
+    --cb-hover:       #333333;
+    --cb-hover-blue:  #243447;
+    --cb-border:      #404040;
+    --cb-border-soft: #333333;
+    --cb-text:        #f0f0f0;
+    --cb-text-2:      #d6d6d6;
+    --cb-text-dim:    #adadad;
+    --cb-shadow-2:  0 0 2px rgba(0,0,0,.5), 0 1px 2px rgba(0,0,0,.5);
+    --cb-shadow-16: 0 0 2px rgba(0,0,0,.5), 0 8px 16px rgba(0,0,0,.55);
+    --button-hover-background-color: rgba(255,255,255,.08) !important;
+    --button-active-background-color: rgba(255,255,255,.14) !important;
+
+    /* calendar hooks */
+    --viewBackground: var(--cb-panel) !important;
+    --viewBorderColor: #3a3a3a !important;
+    --viewCalendarHeaderBackground: var(--cb-panel) !important;
+    --viewWeekendBackground: #242424 !important;
+    --viewOffTimeBackground: #242424 !important;
+    --viewMonthOtherBackground: #242424 !important;
+    --viewMonthDayOtherBackground: #242424 !important;
+    --viewMonthDayOffLabelBackground: #242424 !important;
+    --viewMonthWeekLabelBackground: #2e2e2e !important;
+    --viewTodayBackground: var(--cb-panel) !important;
+    --viewTodayOffBackground: #1d2b3a !important;
+    --viewTodayWeekendBackground: #1d2b3a !important;
+    --viewDayBoxSelectedBackground: #1d2b3a !important;
+    --viewDayBoxOffSelectedBackground: #1d2b3a !important;
+    --viewDayBoxOtherSelectedBackground: #1d2b3a !important;
+    --calendar-view-toggle-selected-background: #3a3a3a !important;
+    --calendar-view-toggle-selected-hover-background: #444 !important;
+    --calendar-view-toggle-hover-background: #333 !important;
+  }
+
+  * { scrollbar-color: #6b6b6b transparent; }
+
+  /* header search box: dark glass instead of white */
+  #unifiedToolbar search-bar input, #unifiedToolbar .search-bar input, .searchBox input {
+    background: rgba(255,255,255,.14) !important; color: #fff !important;
+  }
+  #unifiedToolbar search-bar input:hover { background: rgba(255,255,255,.2) !important; }
+  #unifiedToolbar search-bar input:focus { background: var(--cb-panel) !important; color: var(--cb-text) !important; }
+  #unifiedToolbar search-bar *, #unifiedToolbar search-bar input::placeholder { color: rgba(255,255,255,.75) !important; }
+  #unifiedToolbar search-bar input:focus::placeholder { color: var(--cb-text-dim) !important; }
+
+  /* popups and menus */
+  menupopup, panel, .menupopup-arrowscrollbox {
+    --panel-background: var(--cb-panel); --arrowpanel-background: var(--cb-panel);
+    --panel-color: var(--cb-text); --arrowpanel-color: var(--cb-text);
+  }
+
+  /* hover tints that were black-on-white */
+  .spaces-toolbar-button:hover,
+  #msgcomposeWindow #FormatToolbar toolbarbutton:hover,
+  #calendar-event-dialog .formatting-button:hover { background: rgba(255,255,255,.08) !important; }
+
+  /* danger tints */
+  #msgcomposeWindow mail-address-pill[emailAddress][invalid], #msgcomposeWindow mail-address-pill.invalid-address,
+  #button-delete:hover, #calendar-delete-task-button:hover { background: #3b1a1e !important; }
+
+  /* borders that were hard-coded greys */
+  .event-input-td > input:hover, #item-title:hover, #item-location:hover,
+  .input-container html|input:hover, .input-container input:hover { border-color: #6b6b6b !important; }
+  #calendar-alarm-dialog button, #calendar-event-dialog button.dialog-button, .snooze-popup-button { border-color: #5a5a5a !important; }
+  #calendar-alarm-dialog button:hover { border-color: #8a8a8a !important; }
+  .calendar-month-day-box-other-month .calendar-month-day-box-date-label { color: #7a7a7a !important; }
+  calendar-month-day-box:hover { background-color: #2c2c2c; }
+
+  /* events: tint mixes toward the dark panel, light text */
+  .calendar-color-box { background-color: color-mix(in srgb, var(--item-backcolor, var(--cb-blue)) 30%, #292929) !important; }
+  calendar-event-box:hover .calendar-color-box, calendar-month-day-box-item:hover .calendar-color-box {
+    background-color: color-mix(in srgb, var(--item-backcolor, var(--cb-blue)) 42%, #292929) !important;
+  }
+}
