@@ -11,6 +11,8 @@ running in the background.
 |---|---|
 | ![Mail, light](docs/screenshots/mail-light.png) | ![Mail, dark](docs/screenshots/mail-dark.png) |
 
+> Repository: <https://github.com/ma-kahar/cobalt-thunderbird> · Issues and pull requests welcome.
+>
 > Built and tested on **Thunderbird 161, Windows 11**. Not affiliated with or endorsed by Mozilla or MZLA.
 > Thunderbird is a trademark of the Mozilla Foundation.
 
