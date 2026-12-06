@@ -13,6 +13,9 @@ running in the background.
 
 > Repository: <https://github.com/ma-kahar/cobalt-thunderbird> · Issues and pull requests welcome.
 >
+> **Just want the colours?** [Cobalt Lite](https://github.com/ma-kahar/cobalt-thunderbird/releases/tag/lite-v1.0.0)
+> is a colours-only theme (`.xpi`, no CSS install needed). The full skin below restyles layout, lists, compose, calendar and more.
+>
 > Built and tested on **Thunderbird 161, Windows 11**. Not affiliated with or endorsed by Mozilla or MZLA.
 > Thunderbird is a trademark of the Mozilla Foundation.
 
