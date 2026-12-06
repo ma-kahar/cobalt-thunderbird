@@ -20,6 +20,8 @@ running in the background.
 > |---|---|
 > | ![Cobalt Lite, light](atn/lite-mail-light.png) | ![Cobalt Lite, dark](atn/lite-mail-dark.png) |
 >
+> ![Cobalt Lite, calendar](atn/lite-calendar-light.png)
+>
 > Built and tested on **Thunderbird 161, Windows 11**. Not affiliated with or endorsed by Mozilla or MZLA.
 > Thunderbird is a trademark of the Mozilla Foundation.
 
